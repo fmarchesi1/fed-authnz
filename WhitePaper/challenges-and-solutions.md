@@ -61,6 +61,18 @@ When several EO services share an IAM component, identity linking can be handled
 
 Federation enables authentication through an external Identity Provider; it does not automatically synchronize the full lifecycle of local accounts and permissions.
 
+### 4.2.3 Authorization responsibilities across the use cases
+
+The [contributed use cases](use-cases-definition.md) illustrate three different sources of access information. The appropriate checks depend on the action the user or service wants to perform.
+
+| Scenario | Information used to decide access | Decision owner |
+| --- | --- | --- |
+| A researcher signs in through eduGAIN (§3.5). | The home institution supplies identity attributes. The EO service determines which attributes and local permissions it needs. | The EO service decides whether to grant access to the requested resource. |
+| A CEOS curator edits a metadata record (§3.2.3, planned). | Multi-factor authentication verifies the sign-in. Record ownership determines which records the curator can edit. | NASA ESDIS sets and enforces the edit permissions. |
+| A user requests a protected BIOMASS resource from the partner MAAP (§3.1.4, proposed). | The home side supplies the BIOMASS entitlement. The hosting platform evaluates that information under its local policy. | The hosting MAAP grants or denies access. |
+
+If one organization supplies an entitlement and another enforces it, both need to agree on who can withdraw it and when the change takes effect. This also applies when a processing job continues to request data after the user has left the session. The service operator needs to decide whether the job can continue and when to check the entitlement again.
+
 ## 4.3 Policy, Legal and Compliance Considerations
 ### 4.3.1 Federation Onboarding and Operational Governance
 Connecting a service to an established identity federation involves organizational as well as technical work. 
