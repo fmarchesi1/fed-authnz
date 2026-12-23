@@ -21,7 +21,69 @@ IAM ensures that the right individuals and entities have the appropriate access 
 - **Single Sign-on (SSO):** SSO is an authentication scheme that allows a user to log in with a single ID to any of several related, yet independent, software systems within an organization. True single sign-on allows the user to log in once and access services without re-entering authentication factors.
 - **Single Logout (SLO):**  SLO, as counterpart to SSO, is the mechanism by which a user is able to sign-out (logout) of all of the applications they signed into with single sign-on (SSO) including the identity provider.
 
-## 2.2 Interfederation as a Model for Cross-Organizational Trust
+
+## 2.2 User Access Process
+1. User Authentication: The user verifies their identity, typically via an Identity Provider (IdP), to initiate access. This step is crucial in federated systems where authentication is delegated across domains.
+2. Role Activation: Once authenticated, the user's roles and permissions are determined, often conveyed through protocol-specific tokens or assertions (e.g., claims in OIDC or attributes in SAML).
+3. Access Application / Services: Based on the authenticated identity and activated roles, the user is authorized to access protected applications or services, with access tokens (OAuth 2.0) or assertions (SAML) facilitating secure communication.
+
+
+## 2.3 Federation Taxonomy
+
+### 2.3.1 Overview
+_Federating something_ means making a resource or asset inside an organization accessible to one or more other organizations.
+An organization may federate different types of resources or assets: Identities, Services, Data, Catalogues etc. (see section _Federation Types: Type of federated Ressources_ below).
+
+Federations vary extremely in size: from 1:1 bilateral federations with two participants (e.g. see Use Case 3.3) up to n:m (IdP:SP) open federations with a varying and sometimes very high number of participants (example: eduGAIN, see Use Case 3.4).
+
+The type of information exchanged between participants in a federation also has legal and compliance implications. If personal data of users is transferred between participants of a federation data protection requirements must be met. Depending on the type of data exchanged, additional legal requirements may apply, too (e.g. export control law).
+
+### 2.3.2 Network of Trust and the "Federation Contract"
+
+
+
+
+### 2.3.3 Federation Types: Type of federated Ressources
+
+Catalogue federations allows to search multiple catalogues as if they were one, providing an aggregated view of catalogued ressources no matter in which catalogue they reside (also termed "federated discovery, see Use Case 3.3).
+
+Similar holds true for data federations where users do not need to take care of the physical location of data. Access details are often hidden to the user.
+
+Identity Federations allow the use of a single electronic identity (hosted by an IdP, in the eduGAIN context called _home organization_) for authentication and authorization at a number of services (SPs) across different organizations.
+
+While Single-Sign-On (SSO) usually refers to an account / identity which can be used in connection with a number of different services within one organization (often in an automated manner), federated SSO extends this feature to different services (SPs) across organizations.
+
+A large number of Social Media Providers offer IdP services that allow login with their accounts, so services can easily connect to these IdPs to allow so-called _social logins_, e.g. Google, Facebook.
+Similar services are also offered by providers of a more professional or research context, e.g. LinkedIn or ORCID.
+
+
+### 2.3.4 Federation Types: Federation Size / Number and organizational structure of Participants
+
+Starting from 2 organisations that federate ressources or identities, federations may grow to any size.
+
+A typical small example is a bilateral identity federation where two organizations accept the identities (users) of the other organization and open up access to local ressources, e.g. catalogues, datasets or services.
+
+<Picture of such a federation, also refer to Use Case ESA DLR Bilateral>
+
+However, symmetry is not a requirement: organisation A may allow login with the Identity Provider (IdP) of organization B, but not vice versa.
+
+
+
+
+
+### 2.3.5 Federation scope and jurisdiction
+
+A federation can operate within one country or connect organizations in several countries. Through an interfederation, users can sign in to a service in another country with their institutional account. eduGAIN, for example, connects member identity federations so that their participating institutions and services can work across borders. [eduGAIN participation guide](https://edugain.org/participants/how-to-use-edugain/)
+
+For an EO service, the country in which the user signs in is only one part of the picture. The service operator should identify who processes identity attributes and in which jurisdictions. This includes the identity provider, any broker, and the receiving service. Chapter 4 discusses the data-protection questions that follow from those flows. [Policy, legal and compliance considerations](challenges-and-solutions.md)
+
+### 2.3.6 Closed membership and admission under common rules
+
+A closed federation has a defined group of participants. A small group can agree directly on which identities to recognize, which attributes to share, who operates each component, and how to suspend or end participation.
+
+A federation with changing membership uses common admission rules. An operator can register or remove participants under those rules and distribute updated trust information, such as federation metadata. In eduGAIN, identity and service providers take part through a member federation. Each member federation handles their registration under its own procedures. [eduGAIN participation guide](https://edugain.org/participants/how-to-use-edugain/)
+
+### 2.3.7 Interfederation as a Model for Cross-Organizational Trust
 
 Bilateral identity federation requires individual trust relationships between Identity Providers and Service Providers, which becomes increasingly difficult to manage as the number of participating organizations grows.
 
@@ -31,10 +93,12 @@ Interfederation connects these existing federations, allowing institutions to re
 EduGAIN is an established example of this model, interconnecting research and education identity federations internationally. 
 In the EO context, services can use this infrastructure to authenticate users from participating research institutions without establishing separate identity integrations with each institution.
 
-## 2.3 User Access Process
-1. User Authentication: The user verifies their identity, typically via an Identity Provider (IdP), to initiate access. This step is crucial in federated systems where authentication is delegated across domains.
-2. Role Activation: Once authenticated, the user's roles and permissions are determined, often conveyed through protocol-specific tokens or assertions (e.g., claims in OIDC or attributes in SAML).
-3. Access Application / Services: Based on the authenticated identity and activated roles, the user is authorized to access protected applications or services, with access tokens (OAuth 2.0) or assertions (SAML) facilitating secure communication.
+### 2.3.8 Participant roles and direction of trust
+
+An identity provider authenticates the user. A service provider accepts identity evidence from a trusted source and applies its own access policy. One organization can perform both roles for different services. A broker can also act as a service provider toward an upstream identity provider and as an identity provider toward a downstream service.
+
+Trust can run in one direction or both. If a service at organization A accepts identities from organization B, B may still choose which external identities its own services accept. Even when both organizations accept each other's identities, their permissions can differ by resource, action, or user group.
+
    
 ## 2.4 Foundation Protocols Driving Federation
 
@@ -171,66 +235,6 @@ sequenceDiagram
     SP-->>User: Access granted
 ```
 
-## 2.5 Federation Taxonomy
-
-### 2.5.1 Overview
-_Federating something_ means making a resource or asset inside an organization accessible to one or more other organizations.
-An organization may federate different types of resources or assets: Identities, Services, Data, Catalogues etc. (see section _Federation Types: Type of federated Ressources_ below).
-
-Federations vary extremely in size: from 1:1 bilateral federations with two participants (e.g. see Use Case 3.3) up to n:m (IdP:SP) open federations with a varying and sometimes very high number of participants (example: eduGAIN, see Use Case 3.4).
-
-The type of information exchanged between participants in a federation also has legal and compliance implications. If personal data of users is transferred between participants of a federation data protection requirements must be met. Depending on the type of data exchanged, additional legal requirements may apply, too (e.g. export control law).
-
-### 2.5.2 Network of Trust and the "Federation Contract"
-
-
-
-
-### 2.5.3 Federation Types: Type of federated Ressources
-
-Catalogue federations allows to search multiple catalogues as if they were one, providing an aggregated view of catalogued ressources no matter in which catalogue they reside (also termed "federated discovery, see Use Case 3.3).
-
-Similar holds true for data federations where users do not need to take care of the physical location of data. Access details are often hidden to the user.
-
-Identity Federations allow the use of a single electronic identity (hosted by an IdP, in the eduGAIN context called _home organization_) for authentication and authorization at a number of services (SPs) across different organizations.
-
-While Single-Sign-On (SSO) usually refers to an account / identity which can be used in connection with a number of different services within one organization (often in an automated manner), federated SSO extends this feature to different services (SPs) across organizations.
-
-A large number of Social Media Providers offer IdP services that allow login with their accounts, so services can easily connect to these IdPs to allow so-called _social logins_, e.g. Google, Facebook.
-Similar services are also offered by providers of a more professional or research context, e.g. LinkedIn or ORCID.
-
-
-### 2.5.4 Federation Types: Federation Size / Number and organizational structure of Participants
-
-Starting from 2 organisations that federate ressources or identities, federations may grow to any size.
-
-A typical small example is a bilateral identity federation where two organizations accept the identities (users) of the other organization and open up access to local ressources, e.g. catalogues, datasets or services.
-
-<Picture of such a federation, also refer to Use Case ESA DLR Bilateral>
-
-However, symmetry is not a requirement: organisation A may allow login with the Identity Provider (IdP) of organization B, but not vice versa.
-
-
-
-
-
-### 2.5.5 Federation scope and jurisdiction
-
-A federation can operate within one country or connect organizations in several countries. Through an interfederation, users can sign in to a service in another country with their institutional account. eduGAIN, for example, connects member identity federations so that their participating institutions and services can work across borders. [eduGAIN participation guide](https://edugain.org/participants/how-to-use-edugain/)
-
-For an EO service, the country in which the user signs in is only one part of the picture. The service operator should identify who processes identity attributes and in which jurisdictions. This includes the identity provider, any broker, and the receiving service. Chapter 4 discusses the data-protection questions that follow from those flows. [Policy, legal and compliance considerations](challenges-and-solutions.md)
-
-### 2.5.6 Closed membership and admission under common rules
-
-A closed federation has a defined group of participants. A small group can agree directly on which identities to recognize, which attributes to share, who operates each component, and how to suspend or end participation.
-
-A federation with changing membership uses common admission rules. An operator can register or remove participants under those rules and distribute updated trust information, such as federation metadata. In eduGAIN, identity and service providers take part through a member federation. Each member federation handles their registration under its own procedures. [eduGAIN participation guide](https://edugain.org/participants/how-to-use-edugain/)
-
-### 2.5.7 Participant roles and direction of trust
-
-An identity provider authenticates the user. A service provider accepts identity evidence from a trusted source and applies its own access policy. One organization can perform both roles for different services. A broker can also act as a service provider toward an upstream identity provider and as an identity provider toward a downstream service.
-
-Trust can run in one direction or both. If a service at organization A accepts identities from organization B, B may still choose which external identities its own services accept. Even when both organizations accept each other's identities, their permissions can differ by resource, action, or user group.
 
 ---
 Used and useful references: 
